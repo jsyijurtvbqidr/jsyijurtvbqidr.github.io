@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17173游戏网官网平台_游戏资讯攻略社区_17173游戏门户</title>
+<meta name="description" content="17173游戏网官网平台是面向中国玩家的游戏资讯与攻略社区，提供手游、端游、主机游戏新闻评测、攻略库与玩家交流，一站式获取游戏动态。">
+<meta name="keywords" content="17173游戏网官网平台,17173游戏,游戏资讯,游戏攻略,手游社区,端游评测">
+<meta name="author" content="17173游戏网官网平台">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="17173游戏网官网平台_游戏资讯攻略社区_17173游戏门户">
+<meta property="og:description" content="17173游戏网官网平台，专注游戏资讯、攻略评测与玩家社区的官方入口，覆盖手游、端游与主机游戏。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#e8462c;
+  --brand-dark:#c2341d;
+  --brand-soft:#fde8e3;
+  --ink:#161b26;
+  --ink-2:#2c3444;
+  --muted:#5b6578;
+  --line:#e3e7ef;
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --teal:#0f8f8a;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(22,27,38,.08);
+  --shadow-lg:0 18px 48px rgba(22,27,38,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:800}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;border-radius:0 0 10px 0;z-index:999}
+.skip:focus{left:0}
+
+/* ---------- header ---------- */
+header.site{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:900;font-size:1.12rem;letter-spacing:.02em;color:var(--ink);
+  white-space:nowrap;
+}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#ff7a3d);
+  display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:900;
+  box-shadow:0 4px 12px rgba(232,70,44,.35);
+}
+.logo span{color:var(--brand)}
+.nav-links{display:flex;gap:.15rem;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav-links a{
+  padding:.5rem .78rem;border-radius:10px;font-size:.94rem;color:var(--ink-2);
+  font-weight:600;transition:background .2s,color .2s;
+}
+.nav-links a:hover{background:var(--brand-soft);color:var(--brand-dark)}
+.nav-links a.active{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1.15rem;cursor:pointer;color:var(--ink-2);
+}
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);padding:.4rem 4vw .8rem;
+    display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.8rem .6rem;font-size:1rem}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 82% 12%,rgba(232,70,44,.42),transparent 62%),
+    radial-gradient(700px 400px at 8% 88%,rgba(15,143,138,.4),transparent 65%),
+    linear-gradient(160deg,#121722 0%,#1d2434 52%,#141a26 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:56px 56px;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;padding:4.2rem 0 3.6rem;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  padding:.34rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.04em;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#4ce0a8;box-shadow:0 0 0 4px rgba(76,224,168,.22)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.15rem);margin:1rem 0 .9rem;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:#ff8b5c}
+.hero p.lead{font-size:clamp(1rem,1.4vw,1.1rem);color:#cdd5e4;max-width:34em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.82rem 1.5rem;border-radius:12px;
+  font-weight:800;font-size:.98rem;cursor:pointer;border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .18s;font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 26px rgba(232,70,44,.36)}
+.btn-primary:hover{background:#ff5a3c;transform:translateY(-2px);box-shadow:0 14px 32px rgba(232,70,44,.46)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:1.8rem;margin-top:2.2rem;flex-wrap:wrap}
+.hero-stats div b{display:block;font-size:1.5rem;color:#fff}
+.hero-stats div span{font-size:.86rem;color:#9fabbf}
+.hero-card{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:22px;padding:1rem;backdrop-filter:blur(8px);box-shadow:var(--shadow-lg);
+}
+.hero-card img{border-radius:16px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.hero-card .cap{padding:.9rem .4rem .3rem}
+.hero-card .cap b{display:block;font-size:1.02rem}
+.hero-card .cap span{font-size:.86rem;color:#a9b4c7}
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;padding:2.8rem 0 2.6rem;gap:1.8rem}
+  .hero-stats{gap:1.2rem}
+}
+
+/* ---------- section base ---------- */
+section{padding:3.6rem 0}
+.sec-head{max-width:46rem;margin-bottom:2rem}
+.sec-head .tag{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.12em;
+  color:var(--brand-dark);background:var(--brand-soft);padding:.28rem .7rem;border-radius:8px;
+}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:.7rem 0 .6rem}
+.sec-head p{color:var(--muted);font-size:1rem}
+.alt{background:#fff}
+
+/* ---------- toolbox / filter ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem}
+.search-box{
+  flex:1 1 260px;display:flex;align-items:center;gap:.55rem;
+  background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.55rem .9rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px rgba(232,70,44,.12)}
+.search-box input{border:0;outline:0;flex:1;font-family:inherit;font-size:.96rem;background:transparent;color:var(--ink)}
+.search-box svg{flex:0 0 auto;color:var(--muted)}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{
+  border:1.5px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.46rem 1rem;border-radius:999px;font-size:.9rem;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.result-note{font-size:.9rem;color:var(--muted);margin-bottom:1rem}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:980px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:660px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#f0c9c0}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.card .body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.card .kicker{font-size:.78rem;font-weight:800;color:var(--brand-dark);letter-spacing:.06em}
+.card h3{font-size:1.06rem;margin:.35rem 0 .45rem}
+.card p{font-size:.92rem;color:var(--muted);margin-bottom:.9rem}
+.card .meta{display:flex;align-items:center;gap:.7rem;margin-top:auto;font-size:.85rem;color:var(--muted)}
+.like-btn{
+  margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;
+  border:1.5px solid var(--line);background:#fff;border-radius:999px;
+  padding:.3rem .7rem;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;
+  transition:all .2s;
+}
+.like-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.like-btn.liked{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+.like-btn.liked svg{fill:var(--brand)}
+.fav-btn{
+  border:1.5px solid var(--line);background:#fff;border-radius:999px;
+  padding:.3rem .7rem;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;
+  transition:all .2s;
+}
+.fav-btn:hover{border-color:var(--teal);color:var(--teal)}
+.fav-btn.on{background:#e2f5f3;border-color:var(--teal);color:#0b6c68}
+
+/* ---------- news list ---------- */
+.news{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem}
+@media (max-width:900px){.news{grid-template-columns:1fr}}
+.news-list li{
+  display:flex;gap:1rem;padding:1rem 0;border-bottom:1px dashed var(--line);align-items:flex-start;
+}
+.news-list li:last-child{border-bottom:0}
+.news-list time{flex:0 0 78px;font-size:.82rem;color:var(--muted);font-weight:700;line-height:1.5}
+.news-list h4{font-size:.99rem;margin-bottom:.25rem}
+.news-list p{font-size:.9rem;color:var(--muted);margin:0}
+.news-list li:hover h4{color:var(--brand-dark)}
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+}
+.panel h3{font-size:1.14rem;margin-bottom:.9rem}
+.panel img{border-radius:12px;margin-bottom:.9rem}
+.rank li{display:flex;gap:.8rem;align-items:center;padding:.62rem 0;border-bottom:1px solid #f0f2f7;font-size:.94rem}
+.rank li:last-child{border-bottom:0}
+.rank .no{
+  width:26px;height:26px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;
+  font-size:.8rem;font-weight:900;background:#eef1f7;color:var(--ink-2);
+}
+.rank li:nth-child(1) .no{background:var(--brand);color:#fff}
+.rank li:nth-child(2) .no{background:#ff8b5c;color:#fff}
+.rank li:nth-child(3) .no{background:#ffc46b;color:#7a4a00}
+
+/* ---------- guides / faq ---------- */
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;
+  padding:0 1.1rem;box-shadow:0 3px 12px rgba(22,27,38,.05);
+}
+.faq summary{
+  cursor:pointer;list-style:none;padding:1.05rem 0;font-weight:700;font-size:1rem;
+  display:flex;align-items:center;gap:.7rem;color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";margin-left:auto;font-size:1.3rem;color:var(--brand);font-weight:800;transition:transform .2s;
+}
+.faq details[open] summary::after{content:"−"}
+.faq details[open] summary{color:var(--brand-dark)}
+.faq .ans{padding:0 0 1.1rem;color:var(--muted);font-size:.95rem}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  position:relative;box-shadow:0 3px 14px rgba(22,27,38,.05);transition:transform .2s,box-shadow .2s;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step .num{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:900;margin-bottom:.8rem;
+}
+.step h3{font-size:1.02rem;margin-bottom:.4rem}
+.step p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* ---------- community ---------- */
+.wide-card{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;
+  border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+}
+.wide-card img{height:100%;min-height:260px;object-fit:cover}
+.wide-card .txt{padding:1.8rem}
+@media (max-width:820px){.wide-card{grid-template-columns:1fr}.wide-card img{min-height:200px}}
+.wide-card h3{font-size:1.3rem;margin-bottom:.7rem}
+.wide-card p{color:var(--muted);font-size:.95rem}
+.inline-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.mini-btn{
+  border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:.5rem .95rem;
+  font-size:.88rem;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink-2);
+  transition:all .2s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:#fff9f7}
+.mini-btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mini-btn.solid:hover{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff}
+
+/* ---------- footer ---------- */
+footer.site{background:#121722;color:#c3ccdb;padding:3rem 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+footer.site h4{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer.site a{color:#a8b2c4;font-size:.92rem;display:inline-block;padding:.22rem 0}
+footer.site a:hover{color:#ff8b5c}
+footer.site p{font-size:.9rem;color:#8b95a8}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2rem;padding-top:1.1rem;
+  font-size:.85rem;color:#7d8799;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* ---------- floating ---------- */
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:14px;
+  background:var(--ink);color:#fff;border:0;display:grid;place-items:center;cursor:pointer;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transform:translateY(12px);
+  transition:all .25s;z-index:90;font-size:1.1rem;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.to-top:hover{background:var(--brand)}
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.75rem 1.3rem;border-radius:12px;font-size:.92rem;
+  font-weight:700;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all .28s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(18,23,34,.6);display:grid;place-items:center;
+  z-index:210;padding:1rem;opacity:0;pointer-events:none;transition:opacity .22s;
+}
+.modal-mask.show{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:18px;max-width:440px;width:100%;padding:1.6rem;box-shadow:var(--shadow-lg);
+  transform:translateY(14px);transition:transform .25s;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{font-size:1.18rem;margin-bottom:.6rem}
+.modal p{font-size:.93rem;color:var(--muted)}
+.modal .close{margin-top:1.1rem;width:100%;justify-content:center}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="17173游戏网官网平台 首页">
+      <span class="mark" aria-hidden="true">17</span>17173<span>游戏网官网平台</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a class="active" href="#top">首页</a>
+      <a href="#news">游戏资讯</a>
+      <a href="#picks">热门推荐</a>
+      <a href="#guides">攻略玩法</a>
+      <a href="#faq">常见问题</a>
+      <a href="#community">玩家社区</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow"><i></i>2026年12月3日 平台更新</span>
+        <h1>17173游戏网官网平台<br><em>你的游戏资讯与攻略中枢</em></h1>
+        <p class="lead">从新游首发到版本更新，从深度评测到副本攻略，17173游戏网官网平台为每一位玩家整理清晰的游戏脉络。在这里，手游、端游与主机游戏的高价值信息被系统归档，让你少走弯路，多拿胜局。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#picks">浏览热门游戏</a>
+          <a class="btn btn-ghost" href="#guides">查看攻略库</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>12,400+</b><span>收录游戏条目</span></div>
+          <div><b>68,000+</b><span>原创攻略文章</span></div>
+          <div><b>5,900万</b><span>月活跃玩家</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=70" alt="玩家在电脑前体验17173游戏网官网平台推荐的多人在线游戏" loading="eager" width="900" height="562">
+        <figcaption class="cap">
+          <b>本周焦点：多人在线竞技新赛季</b>
+          <span>十七支战队同台竞技，17173游戏网官网平台同步更新赛程与数据解读。</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section id="news" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">GAME NEWS</span>
+        <h2>17173游戏网官网平台 · 最新游戏资讯</h2>
+        <p>资讯板块持续追踪行业动态、版本公告与赛事进程，帮助玩家在第一时间掌握与游戏选择相关的关键信息。所有条目均按时间与热度双维度整理，方便快速定位。</p>
+      </div>
+      <div class="news">
+        <div>
+          <ul class="news-list" id="newsList">
+            <li>
+              <time datetime="2026-12-03">12-03</time>
+              <div>
+                <h4>冬季版本全面上线，跨服匹配机制迎来调整</h4>
+                <p>17173游戏网官网平台梳理本次版本的核心改动，包含组队规则、段位结算与奖励发放节奏。</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-02">12-02</time>
+              <div>
+                <h4>年度口碑榜发布，十五款作品进入玩家推荐名单</h4>
+                <p>榜单依据玩法完成度、社区讨论度与长线运营表现综合评定，攻略库同步开放对应条目。</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-12-01">12-01</time>
+              <div>
+                <h4>新游测试招募启动，资格申请通道开放一周</h4>
+                <p>玩家可在平台预约提醒，测试期间的首日体验记录将与攻略组共同输出。</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-11-30">11-30</time>
+              <div>
+                <h4>手机端阅读体验优化，攻略与视频同步加载</h4>
+                <p>移动端页面调整了图片压缩策略，弱网环境下也能稳定浏览图文攻略内容。</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-11-28">11-28</time>
+              <div>
+                <h4>电竞赛事周报：三支黑马战队的战术思路拆解</h4>
+                <p>结合录像复盘，分析前期资源分配与团战时机选择的差异点，供开黑队伍参考。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <aside>
+          <div class="panel">
+            <h3>本周热度排行</h3>
+            <ol class="rank">
+              <li><span class="no">1</span>深渊裂隙 · 版本更新解析</li>
+              <li><span class="no">2</span>星轨旅人 · 开荒路线图</li>
+              <li><span class="no">3</span>王城守卫战 · 阵容搭配</li>
+              <li><span class="no">4</span>街头篮球联赛 · 操作细化</li>
+              <li><span class="no">5</span>机甲纪元 · 装备词条速查</li>
+              <li><span class="no">6</span>海岛生存记 · 资源循环表</li>
+            </ol>
+          </div>
+          <div class="panel" style="margin-top:1.2rem">
+            <h3>编辑推荐</h3>
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=70" alt="17173游戏网官网平台编辑推荐的电竞比赛现场画面" loading="lazy" width="600" height="375">
+            <p style="font-size:.92rem;color:var(--muted);margin:0">赛事与版本高度同步后，玩家更看重即时数据。17173游戏网官网平台将赛程、英雄胜率与阵容参考整合在同一页面，减少反复跳转。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 热门推荐 + 筛选 -->
+  <section id="picks">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">PICKS</span>
+        <h2>热门游戏推荐与标签筛选</h2>
+        <p>输入游戏名称或选择标签即可实时过滤。推荐列表由内容编辑与社区反馈共同维护，覆盖竞技、角色扮演、生存建造等主流类型，帮助玩家快速找到符合口味的作品。</p>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input type="search" id="searchInput" placeholder="搜索游戏名、类型或关键词" aria-label="搜索游戏">
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="类型筛选">
+          <button class="chip on" data-cat="all">全部</button>
+          <button class="chip" data-cat="竞技">竞技</button>
+          <button class="chip" data-cat="角色扮演">角色扮演</button>
+          <button class="chip" data-cat="生存">生存建造</button>
+          <button class="chip" data-cat="休闲">休闲策略</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote">当前显示 6 款游戏</p>
+      <div class="grid grid-3" id="gameGrid">
+        <article class="card" data-cat="竞技" data-name="深渊裂隙 竞技 对战">
+          <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=700&q=70" alt="深渊裂隙竞技对战场面，17173游戏网官网平台热门推荐" loading="lazy" width="700" height="394">
+          <div class="body">
+            <span class="kicker">竞技对战</span>
+            <h3>深渊裂隙</h3>
+            <p>节奏紧凑的团队对抗玩法，赛季更新频繁。攻略库已整理英雄连招与资源点时间轴，适合想要冲分的玩家。</p>
+            <div class="meta">
+              <span>12.8分</span>
+              <button class="like-btn" data-likes="328"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"></path></svg><span class="num">328</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="角色扮演" data-name="星轨旅人 角色扮演 剧情">
+          <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=700&q=70" alt="星轨旅人角色扮演游戏中的幻想场景画面" loading="lazy" width="700" height="394">
+          <div class="body">
+            <span class="kicker">角色扮演</span>
+            <h3>星轨旅人</h3>
+            <p>以世界观叙事为核心的探索体验。17173游戏网官网平台开荒路线图标注了主线节点与隐藏支线，减少重复跑图。</p>
+            <div class="meta">
+              <span>13.2分</span>
+              <button class="like-btn" data-likes="412"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"></path></svg><span class="num">412</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="竞技" data-name="王城守卫战 竞技 塔防">
+          <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=700&q=70" alt="王城守卫战塔防玩法的城墙与箭塔画面" loading="lazy" width="700" height="394">
+          <div class="body">
+            <span class="kicker">竞技塔防</span>
+            <h3>王城守卫战</h3>
+            <p>策略深度与操作手感兼备。平台收录了多套主流防守阵容，并附上资源分配与升级顺序建议。</p>
+            <div class="meta">
+              <span>12.5分</span>
+              <button class="like-btn" data-likes="256"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"></path></svg><span class="num">256</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="生存" data-name="海岛生存记 生存建造 沙盒">
+          <img src="https://images.unsplash.com/photo-1607853202273-797f1c22a38e?auto=format&fit=crop&w=700&q=70" alt="海岛生存记建造与采集场景，玩家在海边搭建营地" loading="lazy" width="700" height="394">
+          <div class="body">
+            <span class="kicker">生存建造</span>
+            <h3>海岛生存记</h3>
+            <p>开放世界采集与建造并行。攻略组的资源循环表简述了采集→加工→扩建的高效路径，适合新手打底。</p>
+            <div class="meta">
+              <span>12.6分</span>
+              <button class="like-btn" data-likes="189"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"></path></svg><span class="num">189</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="角色扮演" data-name="机甲纪元 角色扮演 动作">
+          <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=700&q=70" alt="机甲纪元动作角色扮演游戏中的机甲战斗特写" loading="lazy" width="700" height="394">
+          <div class="body">
+            <span class="kicker">动作角色扮演</span>
+            <h3>机甲纪元</h3>
+            <p>装备词条体系复杂，平台提供速查表与配装思路，帮助玩家在中期资源紧张阶段做出合理取舍。</p>
+            <div class="meta">
+              <span>12.9分</span>
+              <button class="like-btn" data-likes="303"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"></path></svg><span class="num">303</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="休闲" data-name="街头篮球联赛 休闲策略">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=70" alt="街头篮球联赛玩法中的球场与球员动作画面" loading="lazy" width="700" height="394">
+          <div class="body">
+            <span class="kicker">休闲策略</span>
+            <h3>街头篮球联赛</h3>
+            <p>轻量上手、操作细节丰富。平台整理了三对三配合案例与投篮节奏说明，适合碎片时间练习。</p>
+            <div class="meta">
+              <span>12.3分</span>
+              <button class="like-btn" data-likes="147"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"></path></svg><span class="num">147</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 攻略 -->
+  <section id="guides" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">GUIDE</span>
+        <h2>攻略玩法：从入门到进阶的四步路径</h2>
+        <p>17173游戏网官网平台把攻略按玩家的实际阶段拆分，避免新手被复杂术语劝退，也让老玩家能直接跳到高阶内容。每一篇攻略都会标注适用版本与更新时间。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>认识玩法框架</h3>
+          <p>先用十分钟了解核心循环：资源从哪来、消耗到哪里、胜负条件是什么。框架清晰之后，后续操作才有意义。</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>做出基础选择</h3>
+          <p>初始角色、武器或职业的差异会放大到中期。攻略组标注了各选择在三十小时后的强度走向，减少返工。</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>建立日常节奏</h3>
+          <p>把每日任务与周常目标压缩到固定时段，用清单代替记忆。平台提供的阶段清单可逐项勾选。</p>
+        </div>
+        <div class="step">
+          <div class="num">04</div>
+          <h3>进入高难内容</h3>
+          <p>当基础配装稳定后，再研究细节操作与团队站位。此时阅读高阶解析，收益会明显高于盲目练习。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:1.8rem">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=70" alt="玩家在键盘前研究17173游戏网官网平台的进阶攻略内容" loading="lazy" width="800" height="450">
+          <div class="body">
+            <span class="kicker">进阶解析</span>
+            <h3>团战站位与技能衔接的底层逻辑</h3>
+            <p>很多失误并非操作问题，而是信息获取顺序错了。开局先确认视野与关键技能的冷却窗口，再决定推进节奏，胜率会稳定提升。平台将常见错误按发生阶段分类，配合录像片段逐条说明。</p>
+            <div class="meta">
+              <span>更新时间 2026-12-01</span>
+              <button class="like-btn" data-likes="521"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"></path></svg><span class="num">521</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1556438064-2d7646166914?auto=format&fit=crop&w=800&q=70" alt="玩家记录游戏数值与资源规划的笔记场景" loading="lazy" width="800" height="450">
+          <div class="body">
+            <span class="kicker">资源规划</span>
+            <h3>中期资源分配的三个优先原则</h3>
+            <p>在资源受限阶段，先补齐成长瓶颈，再考虑收益边际递减的升级项。平台把常见分配方案做成对比表，标注每种方案在二十小时后的差距，方便玩家按自己的在线时长做取舍。</p>
+            <div class="meta">
+              <span>更新时间 2026-11-29</span>
+              <button class="like-btn" data-likes="368"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"></path></svg><span class="num">368</span></button>
+              <button class="fav-btn" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 社区 -->
+  <section id="community">
+    <div class="wrap">
+      <div class="wide-card">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=70" alt="17173游戏网官网平台玩家社区线下交流活动的现场照片" loading="lazy" width="900" height="600">
+        <div class="txt">
+          <span class="tag" style="display:inline-block;background:var(--brand-soft);color:var(--brand-dark);font-size:.8rem;font-weight:800;padding:.28rem .7rem;border-radius:8px;letter-spacing:.1em">COMMUNITY</span>
+          <h3 style="margin-top:.8rem">玩家社区：讨论、投稿与经验共享</h3>
+          <p>社区是 17173游戏网官网平台的重要组成部分。玩家可以发布游玩心得、上传队伍战绩截图、参与版本话题投票，也可以在攻略评论区补充被忽略的细节。我们鼓励基于实际体验的表达，反对无依据的对立比较。</p>
+          <p>平台每周汇总社区高价值内容，择优进入攻略库与首页推荐。被采纳的投稿会保留作者署名与版本记录，便于后续追溯与勘误。</p>
+          <div class="inline-actions">
+            <button class="mini-btn solid" id="copyLink">复制本页链接</button>
+            <button class="mini-btn" id="openSubmit">我要投稿</button>
+            <button class="mini-btn" id="openAuthor">查看编辑团队</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">FAQ</span>
+        <h2>关于 17173游戏网官网平台的常见问题</h2>
+        <p>以下问题来自玩家在社区与反馈通道中的高频提问，涵盖账号使用、内容检索、投稿审核与移动端浏览等场景。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>17173游戏网官网平台提供哪些类型的内容？</summary>
+          <p class="ans">平台内容以游戏资讯、评测解析、攻略玩法与玩家社区为主。资讯板块追踪版本更新与行业动态；攻略板块按玩家阶段拆分，覆盖入门、日常与高难内容；社区板块提供讨论与投稿入口。所有条目均标注更新时间与适用版本，方便判断信息有效性。</p>
+        </details>
+        <details>
+          <summary>如何快速找到某款游戏的攻略？</summary>
+          <p class="ans">在首页的搜索框输入游戏名称或关键词，系统会实时过滤推荐列表。进入游戏条目后，可按新手入门、日常效率、进阶解析分类浏览。如果搜索结果较少，建议尝试玩法关键词，或使用标签筛选缩小范围。</p>
+        </details>
+        <details>
+          <summary>投稿后多久能看到结果？</summary>
+          <p class="ans">投稿会先经过格式与事实核对，再进入内容评估。通常在三个工作日内给出反馈。若内容与版本严重不符或包含明显错误数据，编辑会退回并说明原因。通过审核的投稿会获得署名展示，并同步进入社区推荐位。</p>
+        </details>
+        <details>
+          <summary>移动端浏览会不会很耗流量？</summary>
+          <p class="ans">平台对图片采用按需加载与压缩处理，非首屏图片不会立即下载。弱网环境下会优先显示文字内容，图片随后补齐。你也可以在手机浏览器的省流模式下访问，页面结构仍保持完整可读。</p>
+        </details>
+        <details>
+          <summary>社区发帖与评论有什么要求？</summary>
+          <p class="ans">请以实际体验为依据，避免人身攻击与无来源指责。涉及版本数据的内容建议附带截图或时间点，便于其他玩家核对。平台会对重复灌水、诱导交易与冒充官方的内容进行清理，多次违规将限制发帖权限。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 编辑部/关于 -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">ABOUT</span>
+        <h2>关于平台与内容原则</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="panel">
+          <h3>我们如何组织内容</h3>
+          <p style="color:var(--muted);font-size:.95rem">17173游戏网官网平台将信息分为「发生了什么」与「该怎么玩」两条主线。前者强调时效与准确，后者强调阶段适配与可执行性。编辑团队会定期回溯旧攻略，标注失效内容，避免玩家依据过时方案做出错误判断。</p>
+          <p style="color:var(--muted);font-size:.95rem">在推荐层面，平台综合考虑玩法完成度、长线运营表现与社区反馈，不以单一热度作为唯一标准。我们希望推荐列表能覆盖不同时间预算与操作习惯的玩家群体。</p>
+        </div>
+        <div class="panel">
+          <h3>内容更新与勘误</h3>
+          <p style="color:var(--muted);font-size:.95rem">版本更新后，攻略库会在四十八小时内完成重点条目复核。若玩家发现数据或流程描述有误，可通过页面反馈入口提交说明，编辑会在核对后更新正文，并在文末保留修订记录。</p>
+          <p style="color:var(--muted);font-size:.95rem">我们相信，一个可靠的游戏信息平台，价值不在于内容数量，而在于玩家读完以后能否少试错一次、多理解一层机制。</p>
+          <div class="inline-actions">
+            <button class="mini-btn solid" id="openReport">提交内容纠错</button>
+            <a class="mini-btn" href="#top">返回页面顶部</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>17173游戏网官网平台</h4>
+        <p>面向中国玩家的游戏资讯与攻略社区，覆盖手游、端游与主机游戏，提供新闻评测、攻略解析与玩家交流。</p>
+        <p>更新时间：2026 年 12 月 3 日</p>
+      </div>
+      <div>
+        <h4>内容频道</h4>
+        <a href="#news">游戏资讯</a><br>
+        <a href="#picks">热门推荐</a><br>
+        <a href="#guides">攻略玩法</a><br>
+        <a href="#community">玩家社区</a>
+      </div>
+      <div>
+        <h4>服务入口</h4>
+        <a href="#faq">常见问题</a><br>
+        <a href="#about">平台说明</a><br>
+        <a href="#top">首页导航</a>
+      </div>
+      <div>
+        <h4>参与共建</h4>
+        <a href="#community">攻略投稿</a><br>
+        <a href="#faq">内容纠错</a><br>
+        <a href="#picks">游戏收录</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 17173游戏网官网平台 · 游戏资讯与玩家社区</span>
+      <span>内容仅供交流参考，具体玩法请以游戏内实际版本为准</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalBody"></p>
+    <button class="btn btn-primary close" id="modalClose">知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 移动端导航 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    });
+  });
+
+  /* ---------- 筛选与搜索 ---------- */
+  var searchInput = document.getElementById('searchInput');
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#gameGrid .card'));
+  var resultNote = document.getElementById('resultNote');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var name = card.getAttribute('data-name').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var catOk = (currentCat === 'all' || cat === currentCat);
+      var qOk = (q === '' || name.indexOf(q) > -1 || text.indexOf(q) > -1);
+      if(catOk && qOk){
+        card.style.display = '';
+        shown++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    resultNote.textContent = shown > 0
+      ? '当前显示 ' + shown + ' 款游戏'
+      : '没有匹配的游戏，试试更换关键词或选择「全部」';
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  /* ---------- 点赞 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-likes'), 10);
+      var numEl = btn.querySelector('.num');
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? base + 1 : base;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 收藏 ---------- */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '已收藏' : '收藏';
+      showToast(on ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 复制链接 ---------- */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* ---------- 弹窗 ---------- */
+  var modalMask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  var lastFocus = null;
+
+  function openModal(title, body){
+    modalTitle.textContent = title;
+    modalBody.textContent = body;
+    modalMask.classList.add('show');
+    lastFocus = document.activeElement;
+    document.getElementById('modalClose').focus();
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+    if(lastFocus) lastFocus.focus();
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')) closeModal();
+  });
+
+  document.getElementById('openSubmit').addEventListener('click', function(){
+    openModal('投稿入口',
+      '攻略、评测与玩法心得均可在社区投稿。请附上游戏名称、适用版本与关键截图，编辑团队会在三个工作日内反馈审核结果。');
+  });
+  document.getElementById('openAuthor').addEventListener('click', function(){
+    openModal('编辑团队',
+      '17173游戏网官网平台内容由资讯组、攻略组与社区运营组共同维护。成员均有多年游戏经历，负责对应品类的信息核对与版本追踪。');
+  });
+  document.getElementById('openReport').addEventListener('click', function(){
+    openModal('内容纠错',
+      '感谢你帮助平台提升准确性。请说明文章标题、错误位置与正确信息，我们会在核对后更新正文并保留修订记录。');
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){
+      toTop.classList.add('show');
+    } else {
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var navMap = {};
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    var id = a.getAttribute('href');
+    if(id && id.charAt(0) === '#') navMap[id.slice(1)] = a;
+  });
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.keys(navMap).forEach(function(k){ navMap[k].classList.remove('active'); });
+          if(navMap[en.target.id]) navMap[en.target.id].classList.add('active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"17173游戏网官网平台",
+  "alternateName":"17173游戏网",
+  "url":"https://www.example.com/",
+  "description":"17173游戏网官网平台，面向中国玩家的游戏资讯、攻略评测与玩家社区，覆盖手游、端游与主机游戏。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"17173游戏网官网平台",
+    "description":"提供游戏资讯、攻略解析与玩家交流的综合游戏平台。"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example.com/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
