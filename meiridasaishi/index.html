@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日大赛_实时吃瓜_赛事直播与话题追踪</title>
+<meta name="description" content="每日大赛实时吃瓜频道，聚合每日赛事直播、赛程赛果、选手动态与热议话题，用清晰数据和及时资讯带你跟上每一个热点。">
+<meta name="keywords" content="每日大赛,实时吃瓜,赛事直播,赛程赛果,选手动态,话题追踪">
+<meta name="author" content="每日大赛">
+<meta property="og:title" content="每日大赛｜实时吃瓜">
+<meta property="og:description" content="聚合每日赛事直播、赛程赛果、选手动态与热议话题，带你跟上每一个热点。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#0f5c5a;
+  --brand-2:#1b8f86;
+  --brand-3:#e6f5f2;
+  --accent:#e0643a;
+  --accent-soft:#fdeee7;
+  --ink:#10221f;
+  --ink-2:#3c5450;
+  --line:#d6e4e1;
+  --bg:#f4faf8;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(15,92,90,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand-2);color:#fff}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;gap:1rem;padding:.55rem 0}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.15rem;color:var(--brand);white-space:nowrap}
+.logo .dot{width:.72rem;height:.72rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(224,100,58,.10)}}
+.logo small{font-weight:600;font-size:.68rem;color:var(--accent);border:1px solid var(--accent-soft);background:var(--accent-soft);padding:.05rem .35rem;border-radius:999px}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.4rem .7rem;border-radius:999px;font-size:.92rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--brand-3);color:var(--brand)}
+.nav a.is-active{background:var(--brand);color:#fff}
+.burger{
+  margin-left:auto;display:none;background:var(--brand);color:#fff;border:0;
+  padding:.45rem .7rem;border-radius:10px;font-size:1rem;cursor:pointer;
+}
+.search-box{position:relative;display:flex;align-items:center}
+.search-box input{
+  width:11.5rem;padding:.45rem .8rem;border:1px solid var(--line);border-radius:999px;
+  font-size:.9rem;background:#fff;color:var(--ink);transition:border .2s,box-shadow .2s;
+}
+.search-box input:focus{border-color:var(--brand-2);box-shadow:0 0 0 3px var(--brand-3);outline:none}
+.search-tip{
+  position:absolute;top:calc(100% + .45rem);right:0;width:max(18rem,100%);
+  background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+  padding:.5rem;font-size:.86rem;display:none;z-index:60;
+}
+.search-tip.show{display:block}
+.search-tip li{list-style:none;padding:.3rem .5rem;border-radius:8px}
+.search-tip li:hover{background:var(--brand-3)}
+.search-tip .none{color:var(--ink-2)}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#0b4a48 0%,#12766f 52%,#1e9a8d 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(700px 340px at 82% 18%,rgba(224,100,58,.35),transparent 70%),
+             radial-gradient(520px 300px at 10% 90%,rgba(255,255,255,.14),transparent 70%);
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;padding:3.3rem 0 3rem;align-items:center}
+.hero h1{font-size:clamp(1.8rem,4vw,2.85rem);line-height:1.25;margin:0 0 .9rem;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:#ffd7c6}
+.hero p.lead{font-size:1.02rem;color:#e5f6f3;max-width:34rem;margin:0 0 1.4rem}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;padding:0}
+.badges li{list-style:none;font-size:.82rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:.25rem .7rem;border-radius:999px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.3rem;border-radius:999px;
+  font-weight:700;font-size:.95rem;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(224,100,58,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(224,100,58,.42)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.hero-card{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);
+  border-radius:var(--radius);padding:1.1rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1rem;margin:0 0 .7rem;display:flex;align-items:center;gap:.45rem}
+.hero-card h2 span{font-size:.7rem;background:var(--accent);padding:.1rem .45rem;border-radius:999px}
+.mini-list{margin:0;padding:0;list-style:none;font-size:.9rem}
+.mini-list li{display:flex;gap:.6rem;padding:.5rem 0;border-bottom:1px dashed rgba(255,255,255,.22)}
+.mini-list li:last-child{border-bottom:0}
+.mini-list time{color:#ffd7c6;font-variant-numeric:tabular-nums;flex:0 0 auto}
+
+/* sections */
+section{padding:3.1rem 0}
+.sec-head{max-width:44rem;margin-bottom:1.6rem}
+.sec-head .kicker{
+  display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand-2);
+  background:var(--brand-3);padding:.2rem .7rem;border-radius:999px;letter-spacing:.5px;
+}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:.6rem 0 .5rem;line-height:1.35}
+.sec-head p{color:var(--ink-2);margin:0;font-size:.97rem}
+
+/* live board */
+.board{display:grid;grid-template-columns:1.5fr 1fr;gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;box-shadow:0 4px 14px rgba(15,92,90,.06);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcdcd6}
+.match-row{display:flex;align-items:center;gap:.8rem;padding:.7rem 0;border-bottom:1px dashed var(--line);font-size:.94rem}
+.match-row:last-child{border-bottom:0}
+.match-row .tag{font-size:.72rem;font-weight:700;padding:.12rem .5rem;border-radius:6px;background:var(--brand-3);color:var(--brand);flex:0 0 auto}
+.match-row .tag.live{background:var(--accent-soft);color:#b9401b}
+.match-row .vs{font-weight:700}
+.match-row .score{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--brand);font-weight:700}
+.match-row .meta{color:var(--ink-2);font-size:.82rem}
+
+/* news grid + filter */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:.86rem;
+  padding:.36rem .9rem;border-radius:999px;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1.1rem}
+.news{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.news img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.news-body{padding:1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.news-body h3{font-size:1.02rem;margin:0;line-height:1.45}
+.news-body p{margin:0;color:var(--ink-2);font-size:.9rem}
+.news-meta{display:flex;align-items:center;gap:.5rem;margin-top:auto;font-size:.8rem;color:var(--ink-2)}
+.news-meta .cat{background:var(--accent-soft);color:#b9401b;padding:.08rem .5rem;border-radius:6px;font-weight:600}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.22rem .6rem;
+  font-size:.8rem;cursor:pointer;color:var(--ink-2);display:inline-flex;gap:.3rem;align-items:center;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.icon-btn.liked{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.icon-btn.saved{border-color:var(--brand);color:var(--brand);background:var(--brand-3)}
+.hidden{display:none!important}
+
+/* timeline */
+.timeline{position:relative;padding-left:1.5rem;margin:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:.35rem;top:.3rem;bottom:.3rem;width:2px;background:linear-gradient(var(--brand-2),var(--brand-3))}
+.timeline li{position:relative;padding:0 0 1.15rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.5rem;top:.55rem;width:.7rem;height:.7rem;border-radius:50%;
+  background:#fff;border:2px solid var(--brand-2);
+}
+.timeline time{font-size:.8rem;color:var(--brand-2);font-weight:700;font-variant-numeric:tabular-nums}
+.timeline strong{display:block;font-size:.98rem;margin:.1rem 0 .15rem}
+.timeline p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;text-align:center;
+  transition:transform .2s,box-shadow .2s;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.6rem;color:var(--brand);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--ink-2)}
+
+/* opinions / comments */
+.opinions{display:grid;grid-template-columns:1.2fr .8fr;gap:1.2rem}
+.quote{
+  border-left:4px solid var(--brand-2);background:#fff;border-radius:0 12px 12px 0;
+  padding:.85rem 1rem;margin-bottom:.8rem;font-size:.93rem;color:var(--ink-2);
+}
+.quote strong{color:var(--ink)}
+.comment-list{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.6rem}
+.comment-list li{background:var(--brand-3);border-radius:10px;padding:.6rem .8rem;font-size:.88rem}
+.comment-list .who{font-weight:700;color:var(--brand);font-size:.82rem;display:block}
+
+/* faq */
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem .9rem;margin-bottom:.6rem;
+  transition:border-color .2s;
+}
+.faq details[open]{border-color:var(--brand-2)}
+.faq summary{cursor:pointer;padding:.65rem 0;font-weight:700;font-size:.96rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--brand-2);font-weight:700;transition:transform .2s}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:0 0 .8rem;color:var(--ink-2);font-size:.92rem}
+
+/* profile cards */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1rem}
+.person{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:center;transition:.2s}
+.person:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.person img{aspect-ratio:1/1;object-fit:cover}
+.person div{padding:.85rem}
+.person h3{margin:0 0 .2rem;font-size:1rem}
+.person span{font-size:.82rem;color:var(--ink-2)}
+
+/* subscribe */
+.subscribe{
+  background:linear-gradient(120deg,#0b4a48,#17776f);border-radius:var(--radius);
+  color:#fff;padding:2rem;display:grid;grid-template-columns:1.1fr .9fr;gap:1.4rem;align-items:center;
+}
+.subscribe h2{margin:0 0 .5rem;font-size:1.5rem}
+.subscribe p{margin:0;color:#dcf3ef;font-size:.94rem}
+.sub-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.sub-form input{
+  flex:1 1 12rem;padding:.75rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.5);
+  background:rgba(255,255,255,.14);color:#fff;font-size:.92rem;
+}
+.sub-form input::placeholder{color:#cfeeea}
+.sub-form input:focus{outline:2px solid #ffd7c6;outline-offset:1px}
+.form-msg{font-size:.84rem;color:#ffd7c6;margin-top:.5rem;min-height:1.2em}
+
+/* footer */
+footer{background:#0b2c2a;color:#c9dedb;padding:2.4rem 0 1.2rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.4rem}
+footer h3{color:#fff;font-size:.98rem;margin:0 0 .6rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;font-size:.88rem}
+footer a:hover{color:#ffd7c6}
+footer p{font-size:.88rem;margin:.4rem 0 0}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.15);margin-top:1.6rem;padding-top:.9rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.8rem;color:#9dbab6;
+}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#10221f;color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(11,44,42,.6);display:none;align-items:center;justify-content:center;
+  padding:1rem;z-index:90;
+}
+.modal.show{display:flex}
+.modal-inner{
+  background:#fff;border-radius:var(--radius);max-width:32rem;width:100%;padding:1.4rem;
+  box-shadow:var(--shadow);max-height:86vh;overflow:auto;
+}
+.modal-inner h2{margin:0 0 .6rem;font-size:1.15rem;color:var(--brand)}
+.modal-inner p{font-size:.92rem;color:var(--ink-2)}
+.modal-close{margin-top:1rem;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:.6rem 1.2rem;cursor:pointer;font-weight:700}
+
+.back-top{
+  position:fixed;right:1rem;bottom:1.2rem;width:2.7rem;height:2.7rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;display:none;
+  box-shadow:var(--shadow);z-index:70;transition:transform .2s;
+}
+.back-top:hover{transform:translateY(-3px)}
+.back-top.show{display:block}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:2.6rem 0}
+  .board,.opinions,.subscribe{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .search-box input{width:9rem}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 1rem 1rem;
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem}
+  .nav a{padding:.65rem .8rem;border-radius:10px}
+  .search-box{order:3;width:100%;margin:0 0 .5rem}
+  .search-box input{width:100%}
+  .search-tip{left:0;right:0;width:auto}
+  .head-inner{flex-wrap:wrap;padding:.5rem 0}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.3rem 0}
+  .subscribe{padding:1.4rem}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .hero h1{font-size:1.6rem}
+  .stats{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>每日大赛<small>实时吃瓜</small></a>
+    <button class="burger" id="burger" aria-label="展开导航" aria-expanded="false" aria-controls="nav">☰ 菜单</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <ul>
+        <li><a href="#live" class="is-active">今日赛场</a></li>
+        <li><a href="#news">热点资讯</a></li>
+        <li><a href="#board">资格追踪</a></li>
+        <li><a href="#opinion">现场吃瓜</a></li>
+        <li><a href="#people">人气选手</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+      <div class="search-box">
+        <input type="search" id="search" placeholder="搜索赛项、选手或话题…" aria-label="站内搜索">
+        <ul class="search-tip" id="searchTip" role="listbox" aria-label="搜索建议"></ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div>
+        <h1 id="hero-title">每日大赛<em>实时吃瓜</em>，把每一场赛事的来龙去脉讲清楚</h1>
+        <p class="lead">从清晨报名到深夜收官，每日大赛的赛程、赛果、选手状态与场外话题在这里同步更新。实时吃瓜不是围观热闹，而是在信息滚动中把规则、数据和人情味一起看清。</p>
+        <ul class="badges">
+          <li>每日更新 · 12 月 3 日</li>
+          <li>赛项 8 组 · 在赛 3 组</li>
+          <li>热议话题 26 条</li>
+          <li>已关注选手 148 位</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#live">查看今日进程 ↓</a>
+          <button class="btn btn-ghost" id="copyLink">复制本站链接</button>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="即将发生的赛程">
+        <h2>今日焦点时段 <span>实时</span></h2>
+        <ul class="mini-list">
+          <li><time>09:30</time><span>短池耐力资格赛第二轮开跑</span></li>
+          <li><time>13:00</time><span>城市速投赛抽签与赛前采访</span></li>
+          <li><time>16:20</time><span>蜂巢积分榜中段拉锯战</span></li>
+          <li><time>19:45</time><span>夜场冲刺赛冠军点争夺</span></li>
+          <li><time>22:10</time><span>赛后复盘直播与选手连线</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="live" aria-labelledby="live-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">今日赛场</span>
+        <h2 id="live-title">每日大赛今日进程总览</h2>
+        <p>赛事分上午、午后与夜场三段推进。我们把资格赛、积分赛和冠军赛的进度并排放在一起，方便读者在实时吃瓜时随时定位自己关心的那一条赛道，而不必在多个页面之间来回跳转。</p>
+      </div>
+      <div class="board">
+        <div class="card">
+          <h3 style="margin:0 0 .4rem;font-size:1.05rem">赛项实时进度</h3>
+          <div class="match-row">
+            <span class="tag live">进行中</span>
+            <span class="vs">短池耐力资格赛</span>
+            <span class="meta">第 2 轮</span>
+            <span class="score">47 人完赛</span>
+          </div>
+          <div class="match-row">
+            <span class="tag live">进行中</span>
+            <span class="vs">城市速投赛</span>
+            <span class="meta">B 区赛道</span>
+            <span class="score">12 : 9</span>
+          </div>
+          <div class="match-row">
+            <span class="tag">待开始</span>
+            <span class="vs">蜂巢积分榜</span>
+            <span class="meta">中段循环</span>
+            <span class="score">16:20</span>
+          </div>
+          <div class="match-row">
+            <span class="tag">待开始</span>
+            <span class="vs">夜场冲刺冠军赛</span>
+            <span class="meta">八强淘汰</span>
+            <span class="score">19:45</span>
+          </div>
+          <div class="match-row">
+            <span class="tag">已结束</span>
+            <span class="vs">晨间静力挑战</span>
+            <span class="meta">决赛</span>
+            <span class="score">3 : 2</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 .4rem;font-size:1.05rem">吃瓜热度榜</h3>
+          <ol style="margin:0;padding-left:1.2rem;font-size:.92rem;color:var(--ink-2);display:grid;gap:.5rem">
+            <li><strong>速投赛裁判组回放争议</strong> —— 慢镜头判定引发三分钟内两万条讨论。</li>
+            <li><strong>短池耐力赛黑马冲线</strong> —— 新人选手最后五十米反超，弹幕集体刷屏。</li>
+            <li><strong>积分榜并列第 4</strong> —— 若夜场再平，将触发加时附加赛。</li>
+            <li><strong>赛后连线临时加场</strong> —— 复盘直播延长三十分钟，选手回应质疑。</li>
+            <li><strong>报名通道关闭提醒</strong> —— 明日赛项剩余名额仅 18 个。</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">热点资讯</span>
+        <h2 id="news-title">实时吃瓜：今天的赛场内外消息</h2>
+        <p>下面的内容按类型做了标签筛选，点击标签即可只看对应栏目。每条消息都标注了出处类型与更新时间，喜欢的内容可以点赞或收藏，方便你稍后在实时吃瓜的讨论里继续跟进。</p>
+      </div>
+      <div class="filters" role="group" aria-label="资讯标签筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="赛况" aria-pressed="false">赛况</button>
+        <button class="chip" data-filter="选手" aria-pressed="false">选手</button>
+        <button class="chip" data-filter="规则" aria-pressed="false">规则</button>
+        <button class="chip" data-filter="话题" aria-pressed="false">话题</button>
+      </div>
+      <div class="grid" id="newsGrid">
+        <article class="card news" data-cat="赛况">
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=70" alt="每日大赛短池耐力资格赛选手在赛道中并排冲刺的瞬间">
+          <div class="news-body">
+            <h3>短池耐力资格赛第二轮：新人选手最后五十米完成反超</h3>
+            <p>第二轮开跑后节奏被刻意压低，中段一度形成六人并排。真正的分差出现在最后五十米，原本第七位的新人以稳定配速连续超越，最终以 0.3 秒优势锁定晋级名额。</p>
+            <div class="news-meta">
+              <span class="cat">赛况</span>
+              <span>09:52</span>
+              <button class="icon-btn like" data-count="128" aria-pressed="false">👍 <span>128</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card news" data-cat="规则">
+          <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=70" alt="每日大赛裁判组在场边通过回放屏幕核对速投赛判定">
+          <div class="news-body">
+            <h3>速投赛裁判组回看回放，判定标准成为热议焦点</h3>
+            <p>B 区赛道一次压线判定在慢镜头下被反复核对。裁判组随后公开了本次回放的三个关键帧，并说明压线持续时间超过规定阈值即判无效，这一解释让讨论从质疑转向规则细读。</p>
+            <div class="news-meta">
+              <span class="cat">规则</span>
+              <span>13:18</span>
+              <button class="icon-btn like" data-count="96" aria-pressed="false">👍 <span>96</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card news" data-cat="选手">
+          <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=70" alt="每日大赛人气选手在赛前热身区调整装备准备夜场冲刺赛">
+          <div class="news-body">
+            <h3>人气选手赛前采访：比起名次更在意配速曲线是否完整</h3>
+            <p>作为夜场冲刺赛的夺冠热门，这位选手在采访里反复提到“配速曲线”。他坦言前两站因为起跑过猛导致末段掉速，这一次准备把前段压在自己最熟悉的速度区间，把爆发留给最后一百米。</p>
+            <div class="news-meta">
+              <span class="cat">选手</span>
+              <span>15:06</span>
+              <button class="icon-btn like" data-count="214" aria-pressed="false">👍 <span>214</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card news" data-cat="话题">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=70" alt="每日大赛观众在直播间评论区讨论积分榜并列情况">
+          <div class="news-body">
+            <h3>积分榜中段四人并列，夜场若再平将触发附加赛</h3>
+            <p>蜂巢积分榜第 3 至第 6 名目前同分，按赛制需比较净胜分与完成时长。评论区里最热的问题不是谁能晋级，而是如果夜场再次打平，附加赛会安排在什么时候开打。</p>
+            <div class="news-meta">
+              <span class="cat">话题</span>
+              <span>16:41</span>
+              <button class="icon-btn like" data-count="77" aria-pressed="false">👍 <span>77</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card news" data-cat="赛况">
+          <img src="https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=800&q=70" alt="每日大赛夜场冲刺赛起跑线前选手蹲踞待发的场景">
+          <div class="news-body">
+            <h3>夜场冲刺赛八强对阵出炉，两组半区强弱分明</h3>
+            <p>抽签结果让上半区集中了三位卫冕阶段的老将，下半区则被两位新人搅动。教练组普遍认为上半区更依赖经验控制节奏，下半区会更快进入对攻，观赛体验完全不同。</p>
+            <div class="news-meta">
+              <span class="cat">赛况</span>
+              <span>18:30</span>
+              <button class="icon-btn like" data-count="143" aria-pressed="false">👍 <span>143</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card news" data-cat="话题">
+          <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=800&q=70" alt="每日大赛赛后复盘直播间的灯光与嘉宾连线画面">
+          <div class="news-body">
+            <h3>复盘直播临时加场三十分钟，选手连线回应节奏质疑</h3>
+            <p>原定二十分钟的复盘因为观众问题太多延长到五十分钟。被连线选手首次正面回应“前段放水”的说法，解释那是严格执行教练组给出的分段配速建议，并非保留体力。</p>
+            <div class="news-meta">
+              <span class="cat">话题</span>
+              <span>22:26</span>
+              <button class="icon-btn like" data-count="188" aria-pressed="false">👍 <span>188</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card news" data-cat="规则">
+          <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=70" alt="每日大赛赛程公告板与计时设备特写">
+          <div class="news-body">
+            <h3>明日赛项报名通道今晚关闭，剩余名额仅 18 个</h3>
+            <p>明日新增两项公开赛，其中短池混合组因场地限制名额最少。官方提醒报名以完成资格确认时间为准，仅提交表单而未确认的报名将在零点自动释放。</p>
+            <div class="news-meta">
+              <span class="cat">规则</span>
+              <span>23:05</span>
+              <button class="icon-btn like" data-count="61" aria-pressed="false">👍 <span>61</span></button>
+              <button class="icon-btn save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="noResult" class="hidden" style="color:var(--ink-2);font-size:.92rem;margin-top:1rem">没有找到匹配的资讯，试试其他标签。</p>
+    </div>
+  </section>
+
+  <section id="board" aria-labelledby="board-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">资格追踪</span>
+        <h2 id="board-title">从报名到晋级：每日大赛的关键时间轴</h2>
+        <p>很多人对实时吃瓜的印象是看结果，其实真正有意思的是过程。下面这条时间轴把资格确认、抽签、分组、赛中调整与赛后申诉串成一条线，沿着它能看清一场比赛是怎么一步步走到终点的。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time>08:10</time>
+          <strong>资格确认完成，参赛名单锁定</strong>
+          <p>今日共确认 96 位选手，其中首次参赛占两成。名单锁定后不再接受替换，缺席者按弃权处理，空出的道次由候补顺序依次递补。</p>
+        </li>
+        <li>
+          <time>08:45</time>
+          <strong>公开抽签，分区结果同步公示</strong>
+          <p>抽签全程公开，分区结果在公告板与线上页面同步。分区决定了对阵风格，也直接影响选手的体能分配策略，是当日第一个讨论高峰。</p>
+        </li>
+        <li>
+          <time>10:20</time>
+          <strong>短池耐力第二轮结束，晋级线划定</strong>
+          <p>第二轮取前 24 名进入积分赛，晋级线与预估基本吻合。唯一意外来自最后一组的反超，让原本排在晋级线外的选手挤进了名单。</p>
+        </li>
+        <li>
+          <time>13:40</time>
+          <strong>速投赛压线判定公布，结果维持原判</strong>
+          <p>回放核查结束，裁判组在 15 分钟内给出结论。判定过程公开了关键帧与技术说明，避免了赛后申诉阶段的长时间等待。</p>
+        </li>
+        <li>
+          <time>17:05</time>
+          <strong>蜂巢积分榜中段完成第一次刷新</strong>
+          <p>四人同分的局面持续了将近一小时。净胜分成为第一排序依据，完成时长作为第二排序依据，这两条规则在赛前就写进了公开赛制。</p>
+        </li>
+        <li>
+          <time>20:35</time>
+          <strong>夜场冲刺赛冠军点产生</strong>
+          <p>冠军点在最后两组之间产生，胜负只在一次起跑反应上。赛后两位选手在通道口握手，这个画面成为当晚转发最多的瞬间。</p>
+        </li>
+        <li>
+          <time>22:40</time>
+          <strong>申诉窗口关闭，最终成绩归档</strong>
+          <p>申诉窗口在成绩公布后两小时内关闭，今日没有产生需要变更的结果。所有记录与回放同步归档，明日赛项的准备工作随即开始。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="opinion" aria-labelledby="opinion-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">现场吃瓜</span>
+        <h2 id="opinion-title">看台上的人怎么说</h2>
+        <p>实时吃瓜的乐趣一半在赛场，一半在看台。下面这些是现场观众、解说与随队工作人员的看法，它们未必完全正确，但拼在一起，往往比一份结论更能说明当天到底发生了什么。</p>
+      </div>
+      <div class="opinions">
+        <div>
+          <div class="quote"><strong>现场解说 · 程野：</strong>今天的比赛让我重新理解了“节奏”这个词。很多人以为快就是好，但耐力赛里真正决定成绩的是谁能把速度分配得最平均，最后一百米才有余力。</div>
+          <div class="quote"><strong>随队工作人员 · 郑一帆：</strong>裁判组这次公开关键帧的做法值得保留。争议不会因为解释而消失，但会从情绪化的质疑变成对规则的具体讨论，这本身是一种进步。</div>
+          <div class="quote"><strong>观众 · 林沐白：</strong>我原本只想看结果，结果一路看完了抽签和积分榜刷新。实时吃瓜最大的价值，是你会发现自己开始关心选手在赛前那十分钟在想什么。</div>
+          <div class="card">
+            <h3 style="margin:0 0 .5rem;font-size:1rem">观众评论区</h3>
+            <p style="font-size:.9rem;color:var(--ink-2);margin:0">点击下方按钮展开更多评论，看看大家在讨论什么。</p>
+            <button class="icon-btn" id="toggleComments" aria-expanded="false" aria-controls="commentList" style="margin-top:.7rem">展开评论 ▾</button>
+            <ul class="comment-list hidden" id="commentList">
+              <li><span class="who">看台风向标</span>夜场那两组半区的差异太明显了，上半区看得紧张，下半区看得过瘾。</li>
+              <li><span class="who">配速强迫症</span>分段配速表如果能实时公开，估计讨论质量还能再高一个档次。</li>
+              <li><span class="who">迟到三分钟</span>我错过了抽签，回来一看对阵已经完全看不懂了，还好有回放。</li>
+              <li><span class="who">坐在记分牌下</span>四位同分那段真的揪心，每刷新一次排名都要重新算一遍。</li>
+              <li><span class="who">不拿手机的人</span>最后握手的画面比冠军瞬间更好看，这才是比赛留下的东西。</li>
+            </ul>
+          </div>
+        </div>
+        <aside>
+          <div class="stats" style="grid-template-columns:1fr 1fr">
+            <div class="stat"><b>96</b><span>今日参赛选手</span></div>
+            <div class="stat"><b>7</b><span>已完成赛项</span></div>
+            <div class="stat"><b>41</b><span>分钟最长中断</span></div>
+            <div class="stat"><b>0</b><span>申诉改判次数</span></div>
+          </div>
+          <div class="card" style="margin-top:1rem">
+            <h3 style="margin:0 0 .5rem;font-size:1rem">实时吃瓜提示</h3>
+            <p style="font-size:.9rem;color:var(--ink-2);margin:0 0 .7rem">赛程密集时段信息更新很快，建议先看这里的三条判断依据，再决定是否投入时间。</p>
+            <ul style="margin:0;padding-left:1.1rem;font-size:.9rem;color:var(--ink-2);display:grid;gap:.35rem">
+              <li>以官方公告板时间与回放为准，评论区的转述常有时差。</li>
+              <li>同分时的排序顺序决定附加赛是否发生，先看净胜分。</li>
+              <li>申诉窗口关闭前，任何最终成绩都应标注为待确认。</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="people" aria-labelledby="people-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">人气选手</span>
+        <h2 id="people-title">今日被讨论最多的几位选手</h2>
+        <p>他们在赛场上只出现几分钟，但实时吃瓜的讨论往往从白天延续到深夜。下面几位选手的风格差异明显，也在不同赛项里留下了各自的标记。点击卡片可以查看简要介绍。</p>
+      </div>
+      <div class="people">
+        <article class="card person" tabindex="0" data-name="苏砚" data-bio="短池耐力赛选手，以稳定配速著称，本次第二轮最后五十米完成反超晋级，赛后表示仍会控制前段速度。">
+          <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=70" alt="每日大赛短池耐力赛选手苏砚的赛前特写">
+          <div><h3>苏砚</h3><span>短池耐力 · 稳定配速</span></div>
+        </article>
+        <article class="card person" tabindex="0" data-name="程一格" data-bio="速投赛主力选手，起跑反应快，擅长在压线判定中把握极限帧，本次赛事中一度引发裁判组回放核查。">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=70" alt="每日大赛速投赛选手程一格在赛道旁等待判定结果">
+          <div><h3>程一格</h3><span>速投赛 · 起跑反应</span></div>
+        </article>
+        <article class="card person" tabindex="0" data-name="林见舟" data-bio="夜场冲刺赛夺冠热门，习惯后段发力，赛前采访中强调要修正前段过猛的旧习惯。">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=70" alt="每日大赛夜场冲刺赛热门选手林见舟的赛前采访画面">
+          <div><h3>林见舟</h3><span>夜场冲刺 · 后段爆发</span></div>
+        </article>
+        <article class="card person" tabindex="0" data-name="周其均" data-bio="蜂巢积分榜的关键选手，在四人同分阶段以净胜分占优，擅长在长局制中保持体力分配。">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=70" alt="每日大赛蜂巢积分赛选手周其均在等待积分榜刷新">
+          <div><h3>周其均</h3><span>积分赛 · 长局耐力</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faq-title">关于每日大赛与实时吃瓜的几个问题</h2>
+        <p>新读者最常问的几件事，我们把答案集中在这里。点开即可查看，内容会随赛程推进适时更新。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>每日大赛的信息多久更新一次？</summary>
+          <p>赛程与赛果在比赛进行期间按阶段刷新，资格确认与抽签以官方公告时间为准。每天闭赛以后会做一次完整归档，把当天发生的关键节点和结果整理到同一页面上。</p>
+        </details>
+        <details>
+          <summary>实时吃瓜和官方公告的口径不一致时，该信谁？</summary>
+          <p>请以官方公告与回放记录为准。实时吃瓜的内容是聚合视角，便于快速理解当天脉络，但涉及判定、晋级和成绩的部分，仍应以公告板、回放关键帧与申诉结果作为最终依据。</p>
+        </details>
+        <details>
+          <summary>为什么有些赛项中途会出现较长时间的中断？</summary>
+          <p>中断通常来自三类原因：场地与设备校验、判定复核、以及医疗与安全确认。资格复核往往需要回看多个角度，公开关键帧能缩短讨论时间，但不会省略必要流程。</p>
+        </details>
+        <details>
+          <summary>积分榜并列时是如何排序的？</summary>
+          <p>先比较净胜分，再比较完成时长，若仍相同则触发附加赛。这一顺序在赛前公开，避免在中段出现理解分歧，也是今天四位选手并列时最能被接受的解释方式。</p>
+        </details>
+        <details>
+          <summary>普通观众可以参与报名和现场观赛吗？</summary>
+          <p>公开赛面向所有人开放，报名需完成资格确认才计为有效。现场观赛按场地容量分时段放行，建议提前查看当日赛程，把最关心的赛项安排在预留时段之内。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sub-title">
+    <div class="wrap">
+      <div class="subscribe">
+        <div>
+          <h2 id="sub-title">订阅每日提醒，不错过任何一个关键节点</h2>
+          <p>填写邮箱即可收到每日大赛的开赛提醒、积分榜变动与赛后复盘更新。我们只发送与赛程和结果相关的信息，随时可以取消订阅。</p>
+        </div>
+        <form class="sub-form" id="subForm" novalidate>
+          <input type="email" id="subEmail" placeholder="请输入常用邮箱" aria-label="订阅邮箱" required>
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>每日大赛</h3>
+        <p>每日大赛实时吃瓜频道，聚合每日赛事直播、赛程赛果、选手动态与热议话题，用清晰的数据与及时的信息帮读者跟上每一个关键节点。</p>
+      </div>
+      <div>
+        <h3>频道入口</h3>
+        <ul>
+          <li><a href="#live">今日赛场</a></li>
+          <li><a href="#news">热点资讯</a></li>
+          <li><a href="#board">资格追踪</a></li>
+          <li><a href="#opinion">现场吃瓜</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门话题</h3>
+        <ul>
+          <li><a href="#news">短池耐力资格赛</a></li>
+          <li><a href="#news">车城速投赛</a></li>
+          <li><a href="#news">蜂巢积分榜</a></li>
+          <li><a href="#news">夜场冲刺赛</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用说明</h3>
+        <ul>
+          <li><a href="#faq">更新频率说明</a></li>
+          <li><a href="#faq">判定争议处理</a></li>
+          <li><a href="#faq">报名与观赛</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 每日大赛 · 实时吃瓜频道</span>
+      <span>信息整理时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-inner">
+    <h2 id="modalTitle">选手简介</h2>
+    <p id="modalBody"></p>
+    <button class="modal-close" id="modalClose" type="button">知道了</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"每日大赛",
+      "alternateName":"每日大赛实时吃瓜",
+      "url":"https://example.com/",
+      "description":"每日大赛实时吃瓜频道，聚合每日赛事直播、赛程赛果、选手动态与热议话题。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "name":"每日大赛",
+      "url":"https://example.com/",
+      "description":"围绕每日赛事的赛程、赛果与选手动态的信息聚合平台。"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"每日大赛的信息多久更新一次？","acceptedAnswer":{"@type":"Answer","text":"赛程与赛果在比赛进行期间按阶段刷新，资格确认与抽签以官方公告时间为准，每天闭赛后做一次完整归档。"}},
+        {"@type":"Question","name":"积分榜并列时是如何排序的？","acceptedAnswer":{"@type":"Answer","text":"先比较净胜分，再比较完成时长，若仍相同则触发附加赛。"}},
+        {"@type":"Question","name":"普通观众可以参与报名和现场观赛吗？","acceptedAnswer":{"@type":"Answer","text":"公开赛面向所有人开放，报名需完成资格确认；现场观赛按场地容量分时段放行。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('nav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(nav.classList.contains('open')){
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+        burger.textContent='☰ 菜单';
+      }
+    });
+  });
+
+  // toast helper
+  var toast=document.getElementById('toast'),tid;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(tid);
+    tid=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  // copy link
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，快去分享给你球友吧');
+      }).catch(function(){showToast('复制失败，请手动复制地址栏链接');});
+    }else{
+      var t=document.createElement('textarea');
+      t.value=url;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');showToast('链接已复制，快去分享给你球友吧');}
+      catch(e){showToast('复制失败，请手动复制地址栏链接');}
+      document.body.removeChild(t);
+    }
+  });
+
+  // search suggestions/filter
+  var search=document.getElementById('search');
+  var tip=document.getElementById('searchTip');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#newsGrid .news'));
+  var noResult=document.getElementById('noResult');
+  var keywords=['短池耐力','速投赛','蜂巢积分榜','夜场冲刺','裁判回放','新人反超','复盘直播','报名通道'];
+  function runSearch(q){
+    q=q.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(c){
+      var text=(c.textContent+' '+(c.dataset.cat||'')).toLowerCase();
+      var show=!q||text.indexOf(q)>-1;
+      c.classList.toggle('hidden',!show);
+      if(show)visible++;
+    });
+    noResult.classList.toggle('hidden',visible>0);
+    return visible;
+  }
+  search.addEventListener('input',function(){
+    var q=search.value.trim();
+    runSearch(q);
+    if(!q){tip.classList.remove('show');tip.innerHTML='';return;}
+    var hits=keywords.filter(function(k){return k.toLowerCase().indexOf(q.toLowerCase())>-1;});
+    if(hits.length){
+      tip.innerHTML=hits.map(function(k){return '<li><a href="#news" data-kw="'+k+'">'+k+'</a></li>';}).join('');
+    }else{
+      var n=runSearch(q);
+      tip.innerHTML='<li class="none">'+(n?'正在筛选相关资讯，共 '+n+' 条':'没有匹配的资讯，换个关键词试试')+'</li>';
+    }
+    tip.classList.add('show');
+  });
+  tip.addEventListener('click',function(e){
+    var a=e.target.closest('a[data-kw]');
+    if(a){search.value=a.dataset.kw;runSearch(a.dataset.kw);tip.classList.remove('show');}
+  });
+  document.addEventListener('click',function(e){
+    if(!tip.contains(e.target)&&e.target!==search)tip.classList.remove('show');
+  });
+
+  // chips filter
+  var chips=document.querySelectorAll('.chip');
+  var activeCat='all';
+  function applyFilters(){
+    var q=search.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(c){
+      var okCat=activeCat==='all'||c.dataset.cat===activeCat;
+      var text=(c.textContent+' '+(c.dataset.cat||'')).toLowerCase();
+      var okQ=!q||text.indexOf(q)>-1;
+      var show=okCat&&okQ;
+      c.classList.toggle('hidden',!show);
+      if(show)visible++;
+    });
+    noResult.classList.toggle('hidden',visible>0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      activeCat=chip.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  // like & save
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.getAttribute('aria-pressed')==='true';
+      var num=parseInt(btn.dataset.count,10);
+      num=on?num-1:num+1;
+      btn.dataset.count=num;
+      btn.setAttribute('aria-pressed',on?'false':'true');
+      btn.classList.toggle('liked',!on);
+      btn.querySelector('span').textContent=num;
+      if(!on)showToast('已点赞这条实时吃瓜资讯');
+    });
+  });
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed',on?'false':'true');
+      btn.classList.toggle('saved',!on);
+      btn.textContent=on?'☆ 收藏':'★ 已收藏';
+      showToast(on?'已取消收藏':'已收藏，稍后可在讨论中继续跟进');
+    });
+  });
+
+  // comments toggle
+  var toggleBtn=document.getElementById('toggleComments');
+  var commentList=document.getElementById('commentList');
+  toggleBtn.addEventListener('click',function(){
+    var open=commentList.classList.toggle('hidden')===false;
+    toggleBtn.setAttribute('aria-expanded',open?'true':'false');
+    toggleBtn.textContent=open?'收起评论 ▴':'展开评论 ▾';
+  });
+
+  // people modal
+  var modal=document.getElementById('modal');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalBody=document.getElementById('modalBody');
+  function openModal(name,bio){
+    modalTitle.textContent=name+' · 选手简介';
+    modalBody.textContent=bio;
+    modal.classList.add('show');
+    document.getElementById('modalClose').focus();
+  }
+  document.querySelectorAll('.person').forEach(function(p){
+    p.addEventListener('click',function(){openModal(p.dataset.name,p.dataset.bio);});
+    p.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(p.dataset.name,p.dataset.bio);}
+    });
+  });
+  document.getElementById('modalClose').addEventListener('click',function(){modal.classList.remove('show');});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('show');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.classList.remove('show');});
+
+  // subscribe
+  var subForm=document.getElementById('subForm');
+  var subEmail=document.getElementById('subEmail');
+  var formMsg=document.getElementById('formMsg');
+  subForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=subEmail.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      formMsg.textContent='请输入正确的邮箱格式，例如 name@example.com';
+      subEmail.focus();
+      return;
+    }
+    formMsg.textContent='订阅成功，之后的赛程提醒会发送到 '+v;
+    subEmail.value='';
+    showToast('订阅成功，已加入每日提醒名单');
+  });
+
+  // back to top
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    backTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // active nav on scroll
+  var sections=document.querySelectorAll('main section[id]');
+  var navLinks=document.querySelectorAll('.nav a');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        navLinks.forEach(function(a){
+          a.classList.toggle('is-active',a.getAttribute('href')==='#'+en.target.id);
+        });
+      }
+    });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(function(s){io.observe(s);});
+})();
+</script>
+</body>
+</html>
